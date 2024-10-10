@@ -2,8 +2,8 @@ from flask import Flask, render_template, request, redirect, url_for
 import random
 app = Flask(__name__)
 
-words = ['python', 'flask', 'web', 'programming', 'hangman']
-
+words = ['hangman']
+# 'python', 'flask', 'web', 'programming', 'hangman'
 hidden_word = ''
 guessed_letters = []
 attempts = 0
@@ -25,6 +25,16 @@ def hangman_game():
 #  returns a string with letters revealed or hidden based on user guesses.
 def get_display_word():
     global hidden_word, guessed_letters
+    result = ""
+    for i in hidden_word:
+        if i in guessed_letters:
+           result += i
+        elif i != guessed_letters:
+            result += " _ "
+    return result
+
+
+
 
 # TODO TASK 2
 #  Ensure that guesses are only added if they haven’t already been guessed.
@@ -37,6 +47,7 @@ def check_correct_guess(input_letter):
 #  the player has lost (attempts ≥ 6).
 def check_lose():
     global attempts
+
 
 # TODO TASK 4
 #  Ensure that the function correctly checks if all letters in hidden_word are
