@@ -41,13 +41,13 @@ def get_display_word():
 #  Ensure that the function returns True for correct guesses and False for incorrect guesses.
 def check_correct_guess(input_letter):
     global guessed_letters
-    if input_letter.lower() != guessed_letters:
+    if input_letter != guessed_letters:
         guessed_letters.append(input_letter.lower())
 
-    if input_letter.lower() in guessed_letters:
-        return False
-    else:
+    if input_letter.lower() in hidden_word:
         return True
+    else:
+        return False
 # TODO TASK 3
 #  Implement the logic that tracks the number of attempts and determines if
 #  the player has lost (attempts ≥ 6).
@@ -55,14 +55,22 @@ def check_lose():
     global attempts
     while attempts < 6:
         return False
-    else:
-        return True
+    return True
+
 
 # TODO TASK 4
 #  Ensure that the function correctly checks if all letters in hidden_word are
 #  in the guessed_letters.
 def check_win():
     global hidden_word, guessed_letters
+    word = ""
+    for i  in hidden_word:
+        if i in guessed_letters:
+            word += i
+    if word == hidden_word:
+        return True
+    elif word != hidden_word:
+        return False
 
 @app.route('/guess', methods=['POST'])
 def guess():
