@@ -2,8 +2,8 @@ from flask import Flask, render_template, request, redirect, url_for
 import random
 app = Flask(__name__)
 
-words = ['hangman']
-# 'python', 'flask', 'web', 'programming', 'hangman'
+words = ['python', 'flask', 'web', 'programming', 'hangman']
+
 hidden_word = ''
 guessed_letters = []
 attempts = 0
