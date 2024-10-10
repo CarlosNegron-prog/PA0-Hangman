@@ -41,7 +41,13 @@ def get_display_word():
 #  Ensure that the function returns True for correct guesses and False for incorrect guesses.
 def check_correct_guess(input_letter):
     global guessed_letters
+    if input_letter.lower() != guessed_letters:
+        guessed_letters.append(input_letter.lower())
 
+    if input_letter.lower() in guessed_letters:
+        return False
+    else:
+        return True
 # TODO TASK 3
 #  Implement the logic that tracks the number of attempts and determines if
 #  the player has lost (attempts ≥ 6).
